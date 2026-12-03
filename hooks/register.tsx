@@ -143,7 +143,7 @@ export const register: Register = on => {
         borderColor="subtle"
         paddingX={1}
         paddingY={1}
-        minWidth={110}
+        minWidth={20}
       >
         <Text size="caption" dimColor>{label}</Text>
         <Text size="heading" weight="bold" tabular color={color}>{value}</Text>
@@ -152,20 +152,17 @@ export const register: Register = on => {
     )
 
     return (
-      <Box flexDirection="column" padding={2} gap={2}>
-        <Box flexDirection="row" justifyContent="space-between" alignItems="center">
-          <Text size="heading" weight="bold">Лимиты Claude</Text>
-          <Text size="caption" dimColor>День {s.dayIndex + 1}/7 · сброс {fmtReset(s.resetsAt)}</Text>
-        </Box>
+      <Box flexDirection="column" paddingX={2} paddingY={1} gap={2}>
+        <Text size="footnote" dimColor>День {s.dayIndex + 1} из 7 · сброс {fmtReset(s.resetsAt)}</Text>
 
-        <Box flexDirection="row" alignItems="center" gap={2}>
+        <Box flexDirection="row" flexWrap="wrap" alignItems="center" gap={2}>
           <Svg
             source={ringSvg(s)}
             alt={`Неделя: потрачено ${s.weekUsed}% из ${s.paceNow}% возможных к этому моменту`}
             width={136}
             height={136}
           />
-          <Box flexDirection="column" gap={1} flexShrink={1}>
+          <Box flexDirection="column" gap={1} flexGrow={1} flexShrink={1} minWidth={14}>
             <Text size="caption" dimColor>{st.word === 'over' ? 'ПЕРЕРАСХОД' : st.word === 'under' ? 'НЕДОТРАЧЕНО' : 'В ГРАФИКЕ · ЗАПАС'}</Text>
             <Text size="title" weight="bold" tabular color={st.color}>{gap}%</Text>
             <Text size="footnote" dimColor>
