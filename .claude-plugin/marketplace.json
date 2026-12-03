@@ -1,0 +1,5 @@
+{
+  "name": "claude-limit-pace",
+  "owner": { "name": "claude-limit-pace" },
+  "plugins": [{ "name": "limit-pace", "source": "./" }]
+}
